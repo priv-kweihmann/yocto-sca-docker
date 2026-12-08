@@ -1,4 +1,4 @@
-FROM ubuntu:22.04
+FROM ubuntu:24.04
 
 # Does prevent interactive questions on apt operations
 ENV DEBIAN_FRONTEND=noninteractive
@@ -19,9 +19,12 @@ RUN apt-get update && \
         gcc-multilib \
         git-core \
         glib-2.0-dev \
+        iproute2 \
         iputils-ping \
         jq \
-        libegl1-mesa \
+        libegl-mesa0 \
+        libegl1 \
+        libegl1-mesa-dev \
         liblz4-tool \
         libsdl1.2-dev \
         locales \
@@ -40,9 +43,7 @@ RUN apt-get update && \
         xz-utils \
         zstd \
         && locale-gen ${LANG}
-RUN apt remove -y python3-wrapt && \
-    python3 -m pip install -U pip && \
-    pip3 install --upgrade \
+RUN pip3 install --break-system-package --upgrade \
         github3.py \
         Jinja2 \
         oelint-parser \
